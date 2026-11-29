@@ -53,9 +53,8 @@ dnf5 install -y \
   `# ── Desktop portal for wlroots compositors ──` \
   xdg-desktop-portal-wlr \
   \
-  `# ── PolicyKit daemon and the GTK agent Sway starts ──` \
-  polkit \
-  polkit-gnome \
+  `# ── GTK polkit agent Sway starts (daemon is already in the base image) ──` \
+  mate-polkit \
   \
   `# ── Audio control tools ──` \
   pamixer \

@@ -46,8 +46,8 @@ fi
 start_once mako mako
 start_once nm-applet nm-applet --indicator
 start_pattern_once '(^|/)blueman-applet($| )' blueman-applet
-start_pattern_once '/polkit-gnome-authentication-agent-1($| )' \
-    /usr/libexec/polkit-gnome-authentication-agent-1
+start_pattern_once '/polkit-mate-authentication-agent-1($| )' \
+    /usr/libexec/polkit-mate-authentication-agent-1
 start_once kanshi kanshi
 
 # ── swayidle: lock after 9.5 min, screen off after 10 min ─────────────────────
