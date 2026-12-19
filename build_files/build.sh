@@ -74,11 +74,23 @@ dnf5 install -y \
   shellcheck \
   \
   `# ── Dev / building system extensions and oses ──` \
-  mkosi
+  mkosi \
+  \
+  `# ── Grok Bot (repo definition is /etc/yum.repos.d/grok-bot.repo) ──` \
+  grok-bot
 
 # Quick check if mkosi is indeed installed
 echo "mkosi binary location: $(command -v mkosi)"
-# Disable COPR repos so they don't remain enabled in the image
+
+# The package's postinstall drops the setuid bit on chrome-sandbox when the
+# build container can create a user namespace. Restore it so the sandbox still
+# works if the booted system cannot.
+chmod 4755 '/opt/Grok Bot/chrome-sandbox'
+
+# Disable COPR repos so they don't remain enabled in the image.
+# grok-bot.repo stays enabled: it is the vendor's signed update channel and
+# only ships grok-bot. The package rewrites that file on upgrade and keeps
+# whatever enabled= is set here.
 dnf5 copr disable -y scottames/ghostty
 
 ###############################################################################

@@ -13,8 +13,10 @@ FROM ghcr.io/ublue-os/bluefin-dx:stable-daily
 # FROM ghcr.io/ublue-os/bazzite:stable
 
 ### [IM]MUTABLE /opt
-## Uncomment to make /opt immutable (required for some packages like google-chrome):
-# RUN rm /opt && mkdir /opt
+## Grok Bot installs under /opt. The base image symlinks /opt to /var/opt, and
+## bootc only seeds /var on first boot, so a later rebase would not update the
+## app. A real directory keeps it in the image.
+RUN rm /opt && mkdir /opt
 
 ### MODIFICATIONS
 ## build.sh installs packages, copies system_files to /, and seeds /etc/skel
